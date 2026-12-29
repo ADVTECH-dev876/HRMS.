@@ -1,0 +1,465 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PeopleHub | Employee Portal</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<style>
+:root {
+    --primary: #5146e5;
+    --dark: #20243a;
+    --bg: #f5f6fb;
+}
+body {
+    background: var(--bg);
+    font-family: Arial, sans-serif;
+    color: var(--dark);
+}
+.sidebar {
+    width: 250px;
+    height: 100vh;
+    background: white;
+    position: fixed;
+    top: 0;
+    left: 0;
+    padding: 25px 18px;
+    border-right: 1px solid #eee;
+    z-index: 10;
+}
+.logo {
+    font-size: 23px;
+    font-weight: bold;
+    color: var(--primary);
+    margin-bottom: 35px;
+}
+.sidebar a {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px;
+    color: #73788c;
+    text-decoration: none;
+    border-radius: 9px;
+    margin-bottom: 7px;
+    cursor: pointer;
+}
+.sidebar a:hover,
+.sidebar a.active {
+    background: #eeedff;
+    color: var(--primary);
+}
+.main {
+    margin-left: 250px;
+    padding: 25px 35px;
+}
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+}
+.card {
+    border: none;
+    border-radius: 13px;
+    box-shadow: 0 3px 15px rgba(0,0,0,.035);
+}
+.stat-card {
+    padding: 22px;
+}
+.stat-icon {
+    width: 45px;
+    height: 45px;
+    background: #eeedff;
+    color: var(--primary);
+    display: grid;
+    place-items: center;
+    border-radius: 12px;
+    font-size: 20px;
+}
+.section { display: none; }
+.section.active { display: block; }
+.btn-primary {
+    background: var(--primary);
+    border-color: var(--primary);
+}
+.btn-primary:hover {
+    background: #4035c5;
+}
+.profile {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: #eeedff;
+    display: grid;
+    place-items: center;
+    color: var(--primary);
+    font-weight: bold;
+}
+@media(max-width:768px) {
+    .sidebar {
+        width: 70px;
+        padding: 20px 10px;
+    }
+    .sidebar .nav-text,
+    .logo span { display: none; }
+    .sidebar a { justify-content: center; }
+    .main { margin-left: 70px; padding: 18px 12px; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- SIDEBAR -->
+<aside class="sidebar">
+    <div class="logo"><i class="bi bi-people-fill"></i> <span>PeopleHub</span></div>
+
+    <small class="text-secondary px-2">WORKSPACE</small>
+
+    <a class="active" onclick="showPage('dashboard',this)">
+        <i class="bi bi-grid"></i><span class="nav-text">Dashboard</span>
+    </a>
+    <a onclick="showPage('profile',this)">
+        <i class="bi bi-person"></i><span class="nav-text">My Profile</span>
+    </a>
+    <a onclick="showPage('attendance',this)">
+        <i class="bi bi-clock"></i><span class="nav-text">Attendance</span>
+    </a>
+    <a onclick="showPage('leave',this)">
+        <i class="bi bi-calendar-check"></i><span class="nav-text">Leave Management</span>
+    </a>
+    <a onclick="showPage('salary',this)">
+        <i class="bi bi-wallet2"></i><span class="nav-text">Payroll</span>
+    </a>
+    <a onclick="showPage('holidays',this)">
+        <i class="bi bi-calendar-event"></i><span class="nav-text">Holidays</span>
+    </a>
+    <a onclick="showPage('announcements',this)">
+        <i class="bi bi-megaphone"></i><span class="nav-text">Announcements</span>
+    </a>
+
+    <hr>
+    <a onclick="logout()">
+        <i class="bi bi-box-arrow-right"></i><span class="nav-text">Logout</span>
+    </a>
+</aside>
+
+<!-- MAIN CONTENT -->
+<main class="main">
+
+<header class="topbar">
+    <div>
+        <h4 class="fw-bold mb-1" id="pageTitle">Dashboard</h4>
+        <small class="text-secondary">Employee Self Service Portal</small>
+    </div>
+    <div class="d-flex align-items-center gap-3">
+        <i class="bi bi-bell fs-5"></i>
+        <div class="profile" id="userAvatar">A</div>
+        <span class="fw-semibold" id="userName">Alex Morgan</span>
+    </div>
+</header>
+
+<!-- DASHBOARD -->
+<section id="dashboard" class="section active">
+
+    <div class="mb-4">
+        <h4>Welcome back, <span id="welcomeName">Alex</span>! 👋</h4>
+        <p class="text-secondary">Here's what's happening with your work today.</p>
+    </div>
+
+    <div class="row g-3 mb-4">
+
+        <div class="col-md-6 col-xl-3">
+            <div class="card stat-card">
+                <div class="stat-icon"><i class="bi bi-calendar-check"></i></div>
+                <h3 class="mt-3">22</h3>
+                <small class="text-secondary">Present Days</small>
+            </div>
+        </div>
+
+        <div class="col-md-6 col-xl-3">
+            <div class="card stat-card">
+                <div class="stat-icon"><i class="bi bi-clock-history"></i></div>
+                <h3 class="mt-3">08:45 AM</h3>
+                <small class="text-secondary">Last Check In</small>
+            </div>
+        </div>
+
+        <div class="col-md-6 col-xl-3">
+            <div class="card stat-card">
+                <div class="stat-icon"><i class="bi bi-calendar2-minus"></i></div>
+                <h3 class="mt-3">8</h3>
+                <small class="text-secondary">Leave Balance</small>
+            </div>
+        </div>
+
+        <div class="col-md-6 col-xl-3">
+            <div class="card stat-card">
+                <div class="stat-icon"><i class="bi bi-wallet"></i></div>
+                <h3 class="mt-3">₹35,000</h3>
+                <small class="text-secondary">Last Net Salary</small>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="row g-3">
+        <div class="col-lg-7">
+            <div class="card p-4">
+                <h5 class="fw-bold mb-3">Attendance Overview</h5>
+                <canvas id="attendanceChart"></canvas>
+            </div>
+        </div>
+
+        <div class="col-lg-5">
+            <div class="card p-4">
+                <h5 class="fw-bold mb-3">Quick Actions</h5>
+                <button class="btn btn-primary w-100 mb-3" onclick="checkIn()">
+                    <i class="bi bi-clock"></i> Check In
+                </button>
+                <button class="btn btn-outline-primary w-100 mb-3"
+                    onclick="showPage('leave')">
+                    <i class="bi bi-calendar-plus"></i> Apply Leave
+                </button>
+                <button class="btn btn-outline-secondary w-100"
+                    onclick="showPage('salary')">
+                    <i class="bi bi-download"></i> View Payslip
+                </button>
+                <p class="small text-secondary mt-3 mb-0" id="checkStatus">Not checked in today.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="card p-4 mt-3">
+        <h5 class="fw-bold">Recent Activities</h5>
+        <p class="text-secondary mb-2">✓ Previous month's payslip generated</p>
+        <p class="text-secondary mb-2">✓ Leave request approved</p>
+        <p class="text-secondary mb-0">✓ Attendance recorded</p>
+    </div>
+</section>
+
+<!-- PROFILE -->
+<section id="profile" class="section">
+    <div class="card p-4">
+        <h5>Personal Information</h5>
+        <hr>
+        <div class="row g-3">
+            <div class="col-md-6"><label>Full Name</label><input class="form-control" value="Alex Morgan"></div>
+            <div class="col-md-6"><label>Employee ID</label><input class="form-control" value="EMP001" readonly></div>
+            <div class="col-md-6"><label>Email</label><input class="form-control" value="alex@company.com"></div>
+            <div class="col-md-6"><label>Department</label><input class="form-control" value="Information Technology"></div>
+            <div class="col-md-6"><label>Designation</label><input class="form-control" value="Software Developer"></div>
+            <div class="col-md-6"><label>Joining Date</label><input class="form-control" value="01-01-2025"></div>
+        </div>
+        <button class="btn btn-primary mt-4" onclick="alert('Profile saved locally for this demo.')">Save Changes</button>
+    </div>
+</section>
+
+<!-- ATTENDANCE -->
+<section id="attendance" class="section">
+    <div class="card p-4">
+        <h5>Attendance Management</h5>
+        <p class="text-secondary">Record your daily working hours.</p>
+        <h2 id="liveTime">--:--:--</h2>
+        <button class="btn btn-primary mt-3" onclick="checkIn()">Check In</button>
+        <button class="btn btn-outline-danger mt-3" onclick="checkOut()">Check Out</button>
+        <hr>
+        <h6>Today's Attendance</h6>
+        <p id="attendanceDetails">No attendance recorded.</p>
+    </div>
+</section>
+
+<!-- LEAVE -->
+<section id="leave" class="section">
+    <div class="card p-4">
+        <h5>Apply for Leave</h5>
+        <form id="leaveForm" class="mt-3">
+            <label class="mb-2">Leave Type</label>
+            <select class="form-select mb-3" required>
+                <option value="">Select leave type</option>
+                <option>Casual Leave</option>
+                <option>Sick Leave</option>
+                <option>Earned Leave</option>
+            </select>
+            <label class="mb-2">From Date</label>
+            <input type="date" class="form-control mb-3" required>
+            <label class="mb-2">To Date</label>
+            <input type="date" class="form-control mb-3" required>
+            <label class="mb-2">Reason</label>
+            <textarea class="form-control mb-3" rows="3" required></textarea>
+            <button class="btn btn-primary">Submit Request</button>
+        </form>
+        <hr>
+        <h6>My Leave Requests</h6>
+        <div id="leaveRequests" class="text-secondary small">No requests submitted.</div>
+    </div>
+</section>
+
+<!-- PAYROLL -->
+<section id="salary" class="section">
+    <div class="card p-4">
+        <h5>Payroll & Payslips</h5>
+        <p class="text-secondary">Your salary information.</p>
+        <h2 class="text-primary">₹35,000</h2>
+        <p>Last Month's Net Salary</p>
+        <hr>
+        <table class="table">
+            <thead><tr><th>Month</th><th>Net Salary</th><th>Status</th></tr></thead>
+            <tbody>
+                <tr><td>December 2026</td><td>₹35,000</td><td><span class="badge bg-success">Paid</span></td></tr>
+                <tr><td>November 2026</td><td>₹35,000</td><td><span class="badge bg-success">Paid</span></td></tr>
+            </tbody>
+        </table>
+        <button class="btn btn-primary" onclick="window.print()">Print Payslip</button>
+    </div>
+</section>
+
+<!-- HOLIDAYS -->
+<section id="holidays" class="section">
+    <div class="card p-4">
+        <h5>Company Holidays</h5>
+        <table class="table mt-3">
+            <thead><tr><th>Holiday</th><th>Date</th><th>Day</th></tr></thead>
+            <tbody>
+                <tr><td>New Year's Day</td><td>01 Jan 2027</td><td>Friday</td></tr>
+                <tr><td>Republic Day</td><td>26 Jan 2027</td><td>Tuesday</td></tr>
+                <tr><td>Independence Day</td><td>15 Aug 2027</td><td>Sunday</td></tr>
+            </tbody>
+        </table>
+    </div>
+</section>
+
+<!-- ANNOUNCEMENTS -->
+<section id="announcements" class="section">
+    <div class="card p-4">
+        <h5>Company Announcements</h5>
+        <div class="border rounded p-3 mt-3">
+            <h6>📢 Monthly Team Meeting</h6>
+            <p class="text-secondary mb-0">All employees are requested to attend the monthly team meeting.</p>
+        </div>
+        <div class="border rounded p-3 mt-3">
+            <h6>🎉 Company Holiday Update</h6>
+            <p class="text-secondary mb-0">Please check the updated company holiday calendar.</p>
+        </div>
+    </div>
+</section>
+
+<footer class="text-center text-secondary mt-5 small">
+    © 2026 PeopleHub HRMS. All rights reserved.
+</footer>
+
+</main>
+
+<script>
+function showPage(page, element) {
+    document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+    document.getElementById(page).classList.add('active');
+
+    document.querySelectorAll('.sidebar a').forEach(a => a.classList.remove('active'));
+    if(element) element.classList.add('active');
+
+    const titles = {
+        dashboard:'Dashboard',
+        profile:'My Profile',
+        attendance:'Attendance',
+        leave:'Leave Management',
+        salary:'Payroll',
+        holidays:'Holidays',
+        announcements:'Announcements'
+    };
+    document.getElementById('pageTitle').textContent = titles[page];
+}
+
+let checkInTime = null;
+let checkOutTime = null;
+
+function checkIn() {
+    if(checkInTime) {
+        alert('You have already checked in.');
+        return;
+    }
+    checkInTime = new Date();
+    document.getElementById('checkStatus').textContent =
+        'Checked in at ' + checkInTime.toLocaleTimeString();
+    updateAttendance();
+    alert('Check-in recorded!');
+}
+
+function checkOut() {
+    if(!checkInTime) {
+        alert('Please check in first.');
+        return;
+    }
+    if(checkOutTime) {
+        alert('You have already checked out.');
+        return;
+    }
+    checkOutTime = new Date();
+    updateAttendance();
+    alert('Check-out recorded!');
+}
+
+function updateAttendance() {
+    document.getElementById('attendanceDetails').textContent =
+        'Check-in: ' + checkInTime.toLocaleTimeString() +
+        (checkOutTime ? ' | Check-out: ' + checkOutTime.toLocaleTimeString() : ' | Working');
+}
+
+function logout() {
+    if(confirm('Are you sure you want to logout?')) {
+        location.reload();
+    }
+}
+
+document.getElementById('leaveForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    const values = [...this.querySelectorAll('select,input,textarea')].map(x => x.value);
+    const [type, from, to, reason] = values;
+
+    if(to < from) {
+        alert('End date cannot be before start date.');
+        return;
+    }
+
+    const item = document.createElement('div');
+    item.className = 'border rounded p-3 mt-2';
+    item.textContent = `${type}: ${from} to ${to} — ${reason} (Pending)`;
+
+    const list = document.getElementById('leaveRequests');
+    if(list.textContent === 'No requests submitted.') list.textContent = '';
+    list.appendChild(item);
+    this.reset();
+    alert('Leave request submitted!');
+});
+
+setInterval(() => {
+    document.getElementById('liveTime').textContent = new Date().toLocaleTimeString();
+}, 1000);
+
+new Chart(document.getElementById('attendanceChart'), {
+    type: 'bar',
+    data: {
+        labels: ['Mon','Tue','Wed','Thu','Fri','Sat'],
+        datasets: [{
+            label: 'Working Hours',
+            data: [8,8.5,7.5,9,8,4],
+            backgroundColor: '#5146e5',
+            borderRadius: 6
+        }]
+    },
+    options: {
+        responsive: true,
+        plugins: { legend: { display: false } },
+        scales: { y: { beginAtZero: true, max: 12 } }
+    }
+});
+</script>
+
+</body>
+</html>
