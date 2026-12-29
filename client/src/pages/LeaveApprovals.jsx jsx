@@ -1,0 +1,49 @@
+import { useEffect, useState } from 'react';
+import api from '../api';
+
+export default function LeaveApprovals() {
+  const [list, setList] = useState([]);
+  const [err, setErr] = useState('');
+
+  const load = async () => {
+    try {
+      const { data } = await api.get('/leaves', { params: { status: 'pending' } });
+      setList(data);
+    } catch (e) { setErr(e.response?.data?.message || 'Failed'); }
+  };
+  useEffect(() => { load(); }, []);
+
+  const act = async (id, action) => {
+    try { await api.patch(`/leaves/${id}`, { action }); load(); }
+    catch (e) { setErr(e.response?.data?.message || 'Failed'); }
+  };
+
+  return (
+    <div className="container">
+      <h2>Pending Leave Approvals</h2>
+      {err && <div className="error">{err}</div>}
+      <table>
+        <thead>
+          <tr><th>Employee</th><th>Type</th><th>From</th><th>To</th><th>Days</th><th>Reason</th><th></th></tr>
+        </thead>
+        <tbody>
+          {list.map((l) => (
+            <tr key={l._id}>
+              <td>{l.userId?.name} <span style={{ color: '#6b7280' }}>({l.userId?.empCode})</span></td>
+              <td>{l.type}</td>
+              <td>{l.fromDate?.slice(0, 10)}</td>
+              <td>{l.toDate?.slice(0, 10)}</td>
+              <td>{l.days}</td>
+              <td>{l.reason || '—'}</td>
+              <td className="row" style={{ gap: 6 }}>
+                <button className="btn success" onClick={() => act(l._id, 'approve')}>Approve</button>
+                <button className="btn danger" onClick={() => act(l._id, 'reject')}>Reject</button>
+              </td>
+            </tr>
+          ))}
+          {list.length === 0 && <tr><td colSpan="7" style={{ textAlign: 'center', color: '#6b7280' }}>No pending requests</td></tr>}
+        </tbody>
+      </table>
+    </div>
+  );
+}
